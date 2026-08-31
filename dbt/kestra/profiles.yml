@@ -1,0 +1,7 @@
+weather_project:
+  outputs:
+    dev:
+      type: duckdb
+      path: /project/warehouse/weather.duckdb
+      threads: 1
+  target: dev

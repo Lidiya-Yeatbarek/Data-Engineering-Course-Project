@@ -1,0 +1,34 @@
+id: weather_pipeline
+namespace: weather
+
+tasks:
+  - id: ingest
+    type: io.kestra.plugin.scripts.python.Commands
+    runner: PROCESS
+    beforeCommands:
+      - pip install pandas requests
+    commands:
+      - python3 /project/ingestion/ingest.py
+
+  - id: transform
+    type: io.kestra.plugin.scripts.python.Commands
+    runner: PROCESS
+    beforeCommands:
+      - pip install pandas
+    commands:
+      - python3 /project/ingestion/transform.py
+
+  - id: load_warehouse
+    type: io.kestra.plugin.scripts.python.Commands
+    runner: PROCESS
+    beforeCommands:
+      - pip install duckdb pandas
+    commands:
+      - python3 /project/load_warehouse.py
+
+  - id: dbt
+    type: io.kestra.plugin.dbt.cli.DbtCLI
+    projectDir: /project/dbt/weather_project
+    profilesDir: /project/dbt/kestra
+    commands:
+      - dbt run
