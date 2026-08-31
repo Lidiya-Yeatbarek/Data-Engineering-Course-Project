@@ -1,0 +1,13 @@
+FROM kestra/kestra:latest
+
+USER root
+
+RUN apt-get update \
+    && apt-get install -y python3 python3-pip python3-venv \
+    && python3 -m venv /opt/dbt-env \
+    && /opt/dbt-env/bin/pip install --no-cache-dir dbt-duckdb \
+    && rm -rf /var/lib/apt/lists/*
+
+ENV PATH="/opt/dbt-env/bin:$PATH"
+
+USER root
