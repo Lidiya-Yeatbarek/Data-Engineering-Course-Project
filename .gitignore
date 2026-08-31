@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# DuckDB databases
+*.duckdb
+*.duckdb.wal
+
+# dbt
+dbt/logs/
+dbt/weather_project/target/
+
+# Environment files
+.env
