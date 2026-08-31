@@ -13,10 +13,9 @@ st.write("Daily weather information")
 
 # Connect to DuckDB
 con = duckdb.connect(
-    "../warehouse/weather.duckdb",
+    "/home/utentelidiya/Data-Engineering/Data-Engineering-Course-Project/warehouse/weather.duckdb",
     read_only=True
 )
-
 # Read cleaned dbt model
 df = con.execute("""
     SELECT
